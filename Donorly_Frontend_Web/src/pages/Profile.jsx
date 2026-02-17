@@ -1,10 +1,45 @@
+import { useState, useEffect } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import { authService } from '@/api/services/authService';
+import { donationService } from '@/api/services/donationService';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
 const Profile = () => {
-    const { user } = useAuth();
+    const { user, updateUser } = useAuth();
+    const [donations, setDonations] = useState([]);
+    const [stats, setStats] = useState({
+        totalDonations: 0,
+        livesSaved: 0,
+    });
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProfileData = async () => {
+            try {
+                const [profileRes, donationsRes] = await Promise.all([
+                    authService.getProfile(),
+                    donationService.getDonations()
+                ]);
+
+                updateUser(profileRes);
+                setDonations(donationsRes);
+
+                const completedDonations = donationsRes.filter(d => d.status === 'COMPLETED').length;
+                setStats({
+                    totalDonations: completedDonations,
+                    livesSaved: completedDonations * 3 // Estimate: 1 donation saves up to 3 lives
+                });
+            } catch (error) {
+                console.error('Failed to fetch profile data:', error);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchProfileData();
+    }, []);
 
     const getStatusVariant = (status) => {
         switch (status) {
@@ -105,11 +140,11 @@ const Profile = () => {
                         <CardContent>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                                 <div className="text-center">
-                                    <h3 className="text-3xl font-bold text-foreground mb-2">0</h3>
+                                    <h3 className="text-3xl font-bold text-foreground mb-2">{stats.totalDonations}</h3>
                                     <p className="text-muted-foreground">Total Donations</p>
                                 </div>
                                 <div className="text-center">
-                                    <h3 className="text-3xl font-bold text-foreground mb-2">0</h3>
+                                    <h3 className="text-3xl font-bold text-foreground mb-2">{stats.livesSaved}</h3>
                                     <p className="text-muted-foreground">Lives Saved</p>
                                 </div>
                                 <div className="text-center">

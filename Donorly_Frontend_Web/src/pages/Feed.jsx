@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { feedService } from '@/api/services/feedService';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 
@@ -9,6 +10,9 @@ const Feed = () => {
     const [posts, setPosts] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
+
+    const [activeCommentPostId, setActiveCommentPostId] = useState(null);
+    const [commentText, setCommentText] = useState('');
 
     useEffect(() => {
         loadPosts();
@@ -25,12 +29,39 @@ const Feed = () => {
         }
     };
 
-    const handleLike = async (postId) => {
+    const handleLike = async (post) => {
         try {
-            await feedService.likePost(postId);
+            if (post.is_liked) {
+                await feedService.unlikePost(post.id);
+            } else {
+                await feedService.likePost(post.id);
+            }
             loadPosts();
         } catch (err) {
-            console.error('Failed to like post', err);
+            console.error('Failed to update like status', err);
+        }
+    };
+
+    const toggleComments = (postId) => {
+        if (activeCommentPostId === postId) {
+            setActiveCommentPostId(null);
+            setCommentText('');
+        } else {
+            setActiveCommentPostId(postId);
+            setCommentText('');
+        }
+    };
+
+    const handleCommentSubmit = async (e, postId) => {
+        e.preventDefault();
+        if (!commentText.trim()) return;
+
+        try {
+            await feedService.addComment(postId, commentText);
+            setCommentText('');
+            loadPosts();
+        } catch (err) {
+            console.error('Failed to add comment', err);
         }
     };
 
@@ -81,16 +112,50 @@ const Feed = () => {
 
                                     <div className="flex gap-4 pt-4 border-t border-border">
                                         <Button
+                                            variant={post.is_liked ? "default" : "ghost"}
+                                            size="sm"
+                                            onClick={() => handleLike(post)}
+                                        >
+                                            {post.is_liked ? 'Liked' : 'Like'} ({post.likes_count || 0})
+                                        </Button>
+                                        <Button
                                             variant="ghost"
                                             size="sm"
-                                            onClick={() => handleLike(post.id)}
+                                            onClick={() => toggleComments(post.id)}
                                         >
-                                            Like ({post.likes_count || 0})
-                                        </Button>
-                                        <Button variant="ghost" size="sm">
                                             Comments ({post.comments?.length || 0})
                                         </Button>
                                     </div>
+
+                                    {activeCommentPostId === post.id && (
+                                        <div className="mt-4 space-y-4 pt-4 border-t border-border">
+                                            {post.comments?.length > 0 && (
+                                                <div className="space-y-3 max-h-60 overflow-y-auto">
+                                                    {post.comments.map((comment) => (
+                                                        <div key={comment.id} className="bg-muted p-3 rounded-lg">
+                                                            <div className="flex justify-between items-start mb-1">
+                                                                <span className="font-semibold text-sm">{comment.user}</span>
+                                                                <span className="text-xs text-muted-foreground">
+                                                                    {new Date(comment.created_at).toLocaleDateString()}
+                                                                </span>
+                                                            </div>
+                                                            <p className="text-sm">{comment.text}</p>
+                                                        </div>
+                                                    ))}
+                                                </div>
+                                            )}
+
+                                            <form onSubmit={(e) => handleCommentSubmit(e, post.id)} className="flex gap-2">
+                                                <Input
+                                                    value={commentText}
+                                                    onChange={(e) => setCommentText(e.target.value)}
+                                                    placeholder="Write a comment..."
+                                                    className="flex-1"
+                                                />
+                                                <Button type="submit" size="sm">Post</Button>
+                                            </form>
+                                        </div>
+                                    )}
                                 </CardContent>
                             </Card>
                         ))}

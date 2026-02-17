@@ -27,13 +27,7 @@ const CreatePost = () => {
         setError('');
 
         try {
-            const formData = new FormData();
-            formData.append('content', content);
-            if (image) {
-                formData.append('image', image);
-            }
-
-            await feedService.createPost(formData);
+            await feedService.createPost(content, image);
             navigate('/feed');
         } catch (err) {
             setError('Failed to create post. Please try again.');
