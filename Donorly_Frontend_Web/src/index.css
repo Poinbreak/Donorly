@@ -1,0 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Red and Black Theme Colors */
+    --background: 0 0% 4%;
+    /* #0a0a0a - black */
+    --foreground: 0 0% 100%;
+    /* white */
+
+    --card: 0 0% 10%;
+    /* #1a1a1a - dark gray */
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 74% 49%;
+    /* #dc2626 - red */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 16%;
+    /* #2a2a2a */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 82%;
+    /* #d1d5db */
+
+    --accent: 0 74% 49%;
+    /* red accent */
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 74% 49%;
+    /* red */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 23%;
+    /* #3a3a3a */
+    --input: 0 0% 23%;
+    --ring: 0 74% 49%;
+    /* red ring */
+
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  }
+}

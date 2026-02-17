@@ -1,0 +1,136 @@
+.landing {
+    min-height: calc(100vh - 70px);
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+}
+
+.hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.heroContent {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.title {
+    font-size: 48px;
+    color: white;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.icon {
+    font-size: 56px;
+    filter: drop-shadow(0 0 10px #dc2626);
+}
+
+.subtitle {
+    font-size: 24px;
+    color: #dc2626;
+    margin-bottom: 16px;
+    font-weight: 600;
+}
+
+.description {
+    font-size: 18px;
+    color: #d1d5db;
+    margin-bottom: 32px;
+}
+
+.actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.primaryBtn,
+.secondaryBtn {
+    padding: 14px 32px;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.primaryBtn {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    color: white;
+}
+
+.primaryBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.5);
+}
+
+.secondaryBtn {
+    background: transparent;
+    color: white;
+    border: 2px solid #dc2626;
+}
+
+.secondaryBtn:hover {
+    background: #dc2626;
+    color: white;
+    box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.feature {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+    padding: 30px;
+    border-radius: 16px;
+    text-align: center;
+    border: 1px solid #3a3a3a;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+    border-color: #dc2626;
+}
+
+.featureIcon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 8px #dc2626);
+}
+
+.feature h3 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.feature p {
+    color: #d1d5db;
+}
+
+@media (max-width: 768px) {
+    .title {
+        font-size: 36px;
+    }
+
+    .actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .primaryBtn,
+    .secondaryBtn {
+        width: 100%;
+        max-width: 300px;
+    }
+}

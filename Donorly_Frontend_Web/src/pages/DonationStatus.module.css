@@ -1,0 +1,101 @@
+.donationPage {
+    min-height: calc(100vh - 70px);
+    background: #0a0a0a;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.container h1 {
+    color: white;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #d1d5db;
+    margin-bottom: 32px;
+}
+
+.statusCard {
+    padding: 32px;
+    margin-bottom: 24px;
+}
+
+.statusCard h2 {
+    color: white;
+    margin-bottom: 16px;
+}
+
+.currentStatus {
+    margin-bottom: 32px;
+    padding: 16px;
+    background: rgba(220, 38, 38, 0.1);
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.statusOptions h3 {
+    color: white;
+    margin-bottom: 16px;
+}
+
+.statusOption {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 2px solid #3a3a3a;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: rgba(26, 26, 26, 0.5);
+}
+
+.statusOption:hover {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.1);
+}
+
+.statusOption.selected {
+    border-color: #dc2626;
+    background: rgba(220, 38, 38, 0.15);
+    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+.statusIcon {
+    font-size: 32px;
+}
+
+.statusOption h4 {
+    color: white;
+    margin-bottom: 4px;
+}
+
+.statusOption p {
+    color: #d1d5db;
+    font-size: 14px;
+}
+
+.infoCard {
+    padding: 24px;
+}
+
+.infoCard h3 {
+    color: white;
+    margin-bottom: 16px;
+}
+
+.guidelines {
+    color: #d1d5db;
+    padding-left: 20px;
+}
+
+.guidelines li {
+    margin-bottom: 8px;
+    line-height: 1.6;
+}

@@ -1,0 +1,127 @@
+.feedPage {
+    min-height: calc(100vh - 70px);
+    background: #0a0a0a;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.header h1 {
+    color: white;
+}
+
+.loading,
+.error {
+    text-align: center;
+    padding: 40px;
+    color: #d1d5db;
+}
+
+.emptyState {
+    text-align: center;
+    color: #d1d5db;
+    padding: 40px;
+}
+
+.postsGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.postCard {
+    padding: 24px;
+}
+
+.postHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.authorInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.authorInfo h3 {
+    color: white;
+    margin: 0;
+    font-size: 16px;
+}
+
+.postDate {
+    color: #d1d5db;
+    font-size: 14px;
+    margin: 4px 0 0 0;
+}
+
+.postContent {
+    margin-bottom: 16px;
+}
+
+.postContent p {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.postImage {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.postActions {
+    display: flex;
+    gap: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #3a3a3a;
+}
+
+.actionBtn {
+    background: none;
+    border: none;
+    color: #d1d5db;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.actionBtn:hover {
+    background: rgba(220, 38, 38, 0.1);
+    color: #dc2626;
+}
+
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+}

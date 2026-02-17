@@ -1,0 +1,43 @@
+.inputGroup {
+    margin-bottom: 20px;
+}
+
+.label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #d1d5db;
+}
+
+.required {
+    color: #dc2626;
+}
+
+.input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #3a3a3a;
+    border-radius: 8px;
+    font-size: 16px;
+    background: #1a1a1a;
+    color: white;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+}
+
+.input.error {
+    border-color: #dc2626;
+}
+
+.errorText {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    color: #dc2626;
+}
