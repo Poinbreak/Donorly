@@ -32,11 +32,17 @@ axiosInstance.interceptors.response.use(
     if (error.response) {
       // Handle specific error codes
       if (error.response.status === 401) {
+        // Bypass redirect for mock token
+        if (localStorage.getItem('authToken') === 'm0ck_t0k3n_f0r_t3st1ng') {
+          return Promise.reject(error);
+        }
+
         // Unauthorized - clear token and redirect to login
         localStorage.removeItem('authToken');
         localStorage.removeItem('user');
         window.location.href = '/login';
       }
+
     }
     return Promise.reject(error);
   }

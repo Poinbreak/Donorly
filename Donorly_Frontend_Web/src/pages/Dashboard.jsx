@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-
+import DonationMap from '@/components/ui/DonationMap';
 const Dashboard = () => {
     const { user } = useAuth();
 
@@ -30,9 +30,9 @@ const Dashboard = () => {
     };
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen bg-background animate-fade-in">
             <div className="container mx-auto px-4 py-8">
-                <div className="mb-8">
+                <div className="mb-8 animate-slide-up">
                     <h1 className="text-3xl font-bold text-foreground">
                         Welcome back, {user?.first_name && user?.last_name
                             ? `${user.first_name} ${user.last_name}`
@@ -41,7 +41,7 @@ const Dashboard = () => {
                     <p className="text-muted-foreground">Manage your donations and track your impact</p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 animate-slide-up delay-100">
                     <Card>
                         <CardContent className="pt-6">
                             <div className="text-center">
@@ -70,7 +70,7 @@ const Dashboard = () => {
                     </Card>
                 </div>
 
-                <Card className="mb-8">
+                <Card className="mb-8 animate-slide-up delay-200">
                     <CardHeader>
                         <CardTitle>Donation Status</CardTitle>
                     </CardHeader>
@@ -89,8 +89,17 @@ const Dashboard = () => {
                         </Link>
                     </CardContent>
                 </Card>
+                <div className="mb-8 animate-slide-up delay-200">
+                    <h2 className="text-2xl font-bold text-foreground mb-4">Nearby Donation Requests</h2>
+                    <p className="text-muted-foreground mb-4">
+                        {user?.blood_group
+                            ? `Showing urgent requests optimized for your blood group (${user.blood_group}) near you.`
+                            : `Showing urgent blood donation requests near you.`}
+                    </p>
+                    <DonationMap user={user} />
+                </div>
 
-                <div>
+                <div className="animate-slide-up delay-300">
                     <h2 className="text-2xl font-bold text-foreground mb-4">Quick Actions</h2>
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <Link to="/feed">

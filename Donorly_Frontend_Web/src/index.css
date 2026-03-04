@@ -6,46 +6,42 @@
 
 @layer base {
   :root {
-    /* Red and Black Theme Colors */
-    --background: 0 0% 4%;
-    /* #0a0a0a - black */
-    --foreground: 0 0% 100%;
-    /* white */
+    /* Professional Medical Theme - Light & Trustworthy */
+    --background: 210 20% 98%;
+    /* Very light gray-blue background */
+    --foreground: 222 47% 11%;
+    /* Deep navy-black for text */
 
-    --card: 0 0% 10%;
-    /* #1a1a1a - dark gray */
-    --card-foreground: 0 0% 100%;
+    --card: 0 0% 100%;
+    /* Pure white cards */
+    --card-foreground: 222 47% 11%;
 
-    --popover: 0 0% 10%;
-    --popover-foreground: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 0 74% 49%;
-    /* #dc2626 - red */
+    --primary: 354 85% 55%;
+    /* Refined medical red #e63946 */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 16%;
-    /* #2a2a2a */
-    --secondary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96.1%;
+    /* Soft light blue-gray */
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 0 0% 16%;
-    --muted-foreground: 0 0% 82%;
-    /* #d1d5db */
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 0 74% 49%;
-    /* red accent */
+    --accent: 354 85% 55%;
+    /* Red accents */
     --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 74% 49%;
-    /* red */
-    --destructive-foreground: 0 0% 100%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
 
-    --border: 0 0% 23%;
-    /* #3a3a3a */
-    --input: 0 0% 23%;
-    --ring: 0 74% 49%;
-    /* red ring */
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 354 85% 55%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 }
 
@@ -55,7 +51,141 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-image:
+      radial-gradient(at 0% 0%, hsla(354, 85%, 55%, 0.03) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, hsla(354, 85%, 55%, 0.03) 0px, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 10c-5.5 0-10 4.5-10 10 0 8 10 20 10 20s10-12 10-20c0-5.5-4.5-10-10-10zm0 15c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z' fill='%23e63946' fill-opacity='0.015' fill-rule='evenodd'/%3E%3C/svg%3E");
+    background-attachment: fixed;
   }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 3s ease-in-out infinite;
+  }
+
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+
+  .medical-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, #c01a2a 100%);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes pulse-soft {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.02);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Micro-animations for buttons */
+.btn-premium {
+  @apply transition-all duration-300 active:scale-95 hover:shadow-lg hover:shadow-primary/20 active:shadow-inner;
+}
+
+/* Subtle separator with blood drop motif */
+.medical-divider {
+  @apply h-[1px] w-full bg-border my-6 relative overflow-visible;
+}
+
+.medical-divider::after {
+  content: '♥';
+  @apply absolute left-1/2 -top-2.5 -translate-x-1/2 bg-background px-2 text-primary text-xs;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+@keyframes pulse-medical {
+  0% {
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.4);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(230, 57, 70, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0);
+  }
+}
+
+.animate-pulse-medical {
+  animation: pulse-medical 2s infinite;
+}
+
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-500 {
+  animation-delay: 500ms;
 }

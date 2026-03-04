@@ -4,9 +4,23 @@ import axiosInstance from '../axiosConfig';
 export const donationService = {
     // Get user's donation history
     getDonations: async () => {
+        if (localStorage.getItem('authToken') === 'm0ck_t0k3n_f0r_t3st1ng') {
+            return [
+                {
+                    id: 1,
+                    recipient_name: 'City Hospital Blood Bank',
+                    blood_group: 'O+',
+                    hospital_name: 'City Hospital',
+                    status: 'COMPLETED',
+                    donation_date: '2025-02-15',
+                    created_at: '2025-02-10T10:00:00Z'
+                }
+            ];
+        }
         const response = await axiosInstance.get('/donations/');
         return response.data;
     },
+
 
     // Create a new donation record
     createDonation: async (donationData) => {

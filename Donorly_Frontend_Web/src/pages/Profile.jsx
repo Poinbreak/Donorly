@@ -53,7 +53,7 @@ const Profile = () => {
     };
 
     return (
-        <div className="min-h-screen bg-background">
+        <div className="min-h-screen bg-background animate-fade-in">
             <div className="container mx-auto px-4 py-8 max-w-4xl">
                 <div className="space-y-6">
                     <Card>
@@ -90,7 +90,7 @@ const Profile = () => {
 
                                 <div className="flex justify-between items-center py-3">
                                     <span className="font-semibold text-muted-foreground">Hemoglobin Points:</span>
-                                    <Badge variant="default" className="text-base px-4 py-1">
+                                    <Badge variant="default" className="text-base px-4 py-1 animate-pulse-medical">
                                         {user?.hemoglobin_points || 0} HP
                                     </Badge>
                                 </div>
