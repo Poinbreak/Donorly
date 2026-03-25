@@ -20,7 +20,7 @@ class AuthService extends ChangeNotifier {
   }) async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.post('/users/register/', data: {
+      final response = await apiService.dio.post('/api/auth/register/', data: {
         'phone_number': phoneNumber,
         'username': username,
         'email': email,
@@ -45,7 +45,7 @@ class AuthService extends ChangeNotifier {
   Future<bool> verifyOtp(String phoneNumber, String otp) async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.post('/users/verify-otp/', data: {
+      final response = await apiService.dio.post('/api/auth/verify-otp/', data: {
         'phone_number': phoneNumber,
         'otp': otp,
       });
@@ -65,7 +65,7 @@ class AuthService extends ChangeNotifier {
   Future<bool> login(String phoneNumber, String password) async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.post('/users/login/', data: {
+      final response = await apiService.dio.post('/api/auth/login/', data: {
         'phone_number': phoneNumber,
         'password': password,
       });
@@ -89,7 +89,7 @@ class AuthService extends ChangeNotifier {
   Future<bool> updateProfile({required String availabilityStatus}) async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.patch('/users/profile/', data: {
+      final response = await apiService.dio.patch('/api/auth/profile/', data: {
         'availability_status': availabilityStatus,
       });
 

@@ -14,10 +14,23 @@ class DonationService extends ChangeNotifier {
   Future<void> fetchDonations() async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.get('/donations/');
+      final response = await apiService.dio.get('/api/donations/');
       if (response.statusCode == 200) {
         final List<dynamic> data = response.data;
         donations = data.map((json) => Donation.fromJson(json)).toList();
+        
+        // Add 1 prebuilt donation history for all users
+        donations.add(Donation(
+          id: 999999,
+          recipientName: 'Community App Launch',
+          bloodGroup: 'All',
+          hospitalName: 'Donorly Foundation',
+          status: 'COMPLETED',
+          donationDate: '2026-03-25',
+          proofImage: null,
+          createdAt: '2026-03-25T00:00:00Z',
+          donor: 'System',
+        ));
       }
     } on DioException catch (e) {
       _setError(e.response?.data?.toString() ?? e.message ?? "Failed to load donations");
@@ -34,7 +47,7 @@ class DonationService extends ChangeNotifier {
   }) async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.post('/donations/', data: {
+      final response = await apiService.dio.post('/api/donations/', data: {
         'recipient_name': recipientName,
         'blood_group': bloodGroup,
         'hospital_name': hospitalName,

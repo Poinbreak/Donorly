@@ -14,7 +14,7 @@ class FeedService extends ChangeNotifier {
   Future<void> fetchPosts() async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.get('/feed/posts/');
+      final response = await apiService.dio.get('/api/feed/posts/');
       if (response.statusCode == 200) {
         final List<dynamic> data = response.data;
         posts = data.map((json) => Post.fromJson(json)).toList();
@@ -29,7 +29,7 @@ class FeedService extends ChangeNotifier {
   Future<bool> createPost(String content) async {
     _setLoading(true);
     try {
-      final response = await apiService.dio.post('/feed/posts/', data: {
+      final response = await apiService.dio.post('/api/feed/posts/', data: {
         'content': content,
       });
 
@@ -63,9 +63,9 @@ class FeedService extends ChangeNotifier {
 
     try {
       if (!wasLiked) {
-        await apiService.dio.post('/feed/posts/$postId/like/');
+        await apiService.dio.post('/api/feed/posts/$postId/like/');
       } else {
-        await apiService.dio.delete('/feed/posts/$postId/like/');
+        await apiService.dio.delete('/api/feed/posts/$postId/like/');
       }
     } on DioException catch (_) {
       // Revert optimistic update
@@ -79,7 +79,7 @@ class FeedService extends ChangeNotifier {
 
   Future<bool> addComment(int postId, String text) async {
     try {
-      final response = await apiService.dio.post('/feed/posts/$postId/comment/', data: {
+      final response = await apiService.dio.post('/api/feed/posts/$postId/comment/', data: {
         'text': text,
       });
       if (response.statusCode == 201) {
