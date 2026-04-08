@@ -1,0 +1,93 @@
+.toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.toggle:focus-visible .track {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+}
+
+.track {
+    position: relative;
+    width: 56px;
+    height: 28px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #87ceeb 0%, #ffd700 50%, #ffa500 100%);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    box-shadow: 
+        inset 0 1px 3px rgba(0, 0, 0, 0.1),
+        0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.trackDark {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+    box-shadow: 
+        inset 0 1px 3px rgba(0, 0, 0, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.1),
+        0 0 8px rgba(99, 102, 241, 0.15);
+}
+
+.thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #fff5cc, #ffe066);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 2px 6px rgba(255, 165, 0, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.thumbDark {
+    left: 30px;
+    background: linear-gradient(145deg, #c7d2fe, #818cf8);
+    box-shadow: 
+        0 2px 6px rgba(99, 102, 241, 0.4),
+        0 0 12px rgba(129, 140, 248, 0.2);
+}
+
+.icon {
+    font-size: 14px;
+    line-height: 1;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.thumbDark .icon {
+    transform: rotate(360deg);
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.starsVisible {
+    opacity: 1;
+}
+
+.star {
+    position: absolute;
+    font-size: 6px;
+    color: #fde68a;
+    animation: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}

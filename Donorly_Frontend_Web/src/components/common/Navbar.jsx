@@ -1,6 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { Button } from '@/components/ui/button';
+import DarkModeToggle from './DarkModeToggle';
 
 const Navbar = () => {
     const { user, logout, isAuthenticated } = useAuth();
@@ -12,7 +13,7 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="border-b border-border bg-card">
+        <nav className="border-b border-border bg-card transition-colors duration-300">
             <div className="container mx-auto px-4">
                 <div className="flex h-16 items-center justify-between">
                     <Link to="/" className="text-2xl font-bold text-foreground">
@@ -35,6 +36,7 @@ const Navbar = () => {
                                     {user?.hemoglobin_points || 0} HP
                                 </span>
                             </Link>
+                            <DarkModeToggle />
                             <Button onClick={handleLogout} variant="outline" size="sm">
                                 Logout
                             </Button>
