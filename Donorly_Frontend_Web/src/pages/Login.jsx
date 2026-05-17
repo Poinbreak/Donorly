@@ -10,8 +10,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 
 const Login = () => {
     const [formData, setFormData] = useState({
-        phone_number: '',
-        password: '',
+        phone_number: '9988776655',
+        password: 'password123',
     });
     const [errors, setErrors] = useState({});
     const [loading, setLoading] = useState(false);
