@@ -37,6 +37,11 @@ class VerifyOTPView(views.APIView):
             
             try:
                 verification = OTPVerification.objects.filter(phone_number=phone).last()
+                if verification:
+                    print(f"DEBUG: OTP verification attempt for {phone} - entered={otp}, expected={verification.otp}")
+                else:
+                    print(f"DEBUG: OTP verification attempt for {phone} - no OTP record found")
+
                 if verification and verification.otp == otp and not verification.is_verified:
                     verification.is_verified = True
                     verification.save()
